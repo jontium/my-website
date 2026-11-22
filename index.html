@@ -4,8 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Jared Wolf | IT Professional</title>
+    <meta name="description" content="Jared Wolf is an IT professional with CompTIA A+ and Network+ certifications, a B.S. in Information Technology: Cyber Security, and hands-on experience in hardware diagnostics, quality control, and technical documentation.">
+    <meta name="theme-color" content="#E8ECEF">
 
-    <title></title>
+    <!-- Favicon: a green status light on a dark panel -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314212B'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2335C47A'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 
     <!-- Connect CSS stylesheet -->
     <link rel="stylesheet" href="css/style.css">
@@ -13,34 +22,239 @@
 
 <body>
 
-    <header>
-        <nav>
-            <a href="index.html" class="logo">Jared Wolf</a>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+            <a href="#home" class="logo">Jared Wolf</a>
+            <ul class="nav-links">
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#credentials">Credentials</a></li>
+            </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="main">
+
+        <!-- Hero: headline plus a quick-facts tag -->
         <section id="home" class="hero">
-            <h1>Engineering the Future.</h1>
-            <p>Welcome to my personal website and project portfolio.</p>
+            <div class="container hero-grid">
 
-            <a href="#projects" class="button">Explore Projects</a>
+                <div class="hero-copy">
+                    <h1>Jared Wolf</h1>
+                    <p class="hero-lede">I diagnose systems, trace the root cause, and document the fix so it stays fixed.</p>
+                    <p class="hero-summary">IT professional focused on technical analysis, digital infrastructure, and security-conscious problem solving, with a strong commitment to continuous learning.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#experience">See my experience</a>
+                        <a class="button button-secondary" href="#credentials">View credentials</a>
+                    </div>
+                </div>
+
+                <aside class="tag" aria-label="Quick facts">
+                    <div class="tag-hole" aria-hidden="true"></div>
+                    <h2 class="tag-title">Quick facts</h2>
+                    <dl class="tag-list">
+                        <div class="tag-row" style="--i: 0">
+                            <dt><span class="led" aria-hidden="true"></span>Right now</dt>
+                            <dd>Quality Control Technician at Source Code</dd>
+                        </div>
+                        <div class="tag-row" style="--i: 1">
+                            <dt><span class="led" aria-hidden="true"></span>Certified</dt>
+                            <dd>CompTIA A+ and CompTIA Network+</dd>
+                        </div>
+                        <div class="tag-row" style="--i: 2">
+                            <dt><span class="led" aria-hidden="true"></span>Degree</dt>
+                            <dd>B.S. Information Technology: Cyber Security, magna cum laude</dd>
+                        </div>
+                        <div class="tag-row" style="--i: 3">
+                            <dt><span class="led" aria-hidden="true"></span>Systems and code</dt>
+                            <dd>Windows, Linux, Java, Python, C#</dd>
+                        </div>
+                        <div class="tag-row" style="--i: 4">
+                            <dt><span class="led" aria-hidden="true"></span>Frameworks</dt>
+                            <dd>NIST CSF, RMF, SP 800-53, ISO 9001:2015</dd>
+                        </div>
+                    </dl>
+                </aside>
+
+            </div>
         </section>
 
-        <section id="about">
-            <h2>About Me</h2>
-            <p>I am a motivated IT professional focused on developing my experience in technical analysis, digital infrastructure, and resolving complex challenges with technology solutions. 
-                I have a strong commitment to continuous learning and a security-conscious approach to my work and operations while continuously learning the latest technology, techniques, and practices.</p>
+        <!-- Skills -->
+        <section id="skills" class="section">
+            <div class="container">
+                <h2 class="section-title">Skills</h2>
+
+                <div class="skill-list">
+
+                    <div class="skill-row">
+                        <h3>Systems</h3>
+                        <div>
+                            <ul class="chips">
+                                <li>Windows</li>
+                                <li>Linux</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <h3>Programming</h3>
+                        <div>
+                            <ul class="chips">
+                                <li>Java</li>
+                                <li>Python</li>
+                                <li>C#</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <h3>Data</h3>
+                        <div>
+                            <ul class="chips">
+                                <li>Data analysis and manipulation</li>
+                                <li>Database management systems</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <h3>Security</h3>
+                        <div>
+                            <ul class="chips">
+                                <li>NIST CSF</li>
+                                <li>RMF</li>
+                                <li>SP 800-53</li>
+                            </ul>
+                            <p class="skill-note">Working knowledge of security frameworks, controls, and design principles.</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <h3>Operations</h3>
+                        <div>
+                            <ul class="chips">
+                                <li>Incident response</li>
+                                <li>Root cause analysis</li>
+                                <li>Managing multiple workflows</li>
+                                <li>Procedural documentation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
         </section>
 
-        <section id="projects">
-            <h2>My Projects</h2>
-            <p>Explore my technical projects and experiments.</p>
+        <!-- Experience -->
+        <section id="experience" class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">Experience</h2>
+
+                <ol class="timeline">
+
+                    <li class="job">
+                        <p class="job-dates">May 2026 to present</p>
+                        <div class="job-body">
+                            <h3>Quality Control Technician</h3>
+                            <p class="job-org">Source Code, Norwood, MA</p>
+                            <ul class="job-points">
+                                <li><strong>Audited system configurations</strong> and ran technical diagnostics on hardware performance.</li>
+                                <li><strong>Tracked and resolved system issues</strong> so components met documented specifications.</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="job">
+                        <p class="job-dates">January 2024 to May 2026</p>
+                        <div class="job-body">
+                            <h3>Computer Assembly Technician</h3>
+                            <p class="job-org">Source Code, Norwood, MA</p>
+                            <p class="result"><span class="result-figure">28%</span> fewer required input fields</p>
+                            <ul class="job-points">
+                                <li><strong>Led a data-stream optimization project</strong> that cut required input fields by 28% and improved procedural documentation for assembly workflows.</li>
+                                <li><strong>Implemented ISO 9001:2015 quality standards</strong> across computer assembly, hardware testing, and system troubleshooting.</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="job">
+                        <p class="job-dates">January 2023 to May 2023</p>
+                        <div class="job-body">
+                            <h3>Research Assistant Intern</h3>
+                            <p class="job-org">Fisher College, Boston, MA</p>
+                            <ul class="job-points">
+                                <li><strong>Conducted in-depth literature reviews</strong> and identified knowledge gaps in ongoing research.</li>
+                                <li><strong>Presented findings in weekly meetings</strong> and recommended next steps for further investigation.</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                </ol>
+            </div>
         </section>
+
+        <!-- Credentials -->
+        <section id="credentials" class="section">
+            <div class="container">
+                <h2 class="section-title">Credentials</h2>
+
+                <div class="credentials-grid">
+
+                    <div>
+                        <h3 class="group-title">Certifications</h3>
+                        <ul class="cert-list">
+                            <li class="cert">
+                                <span class="cert-mark">Network+</span>
+                                <span class="cert-name">CompTIA Network+ Certification</span>
+                                <span class="cert-date">January 2026</span>
+                            </li>
+                            <li class="cert">
+                                <span class="cert-mark">A+</span>
+                                <span class="cert-name">CompTIA A+ Certification</span>
+                                <span class="cert-date">September 2024</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="group-title">Education</h3>
+
+                        <div class="school">
+                            <h4>B.S. Information Technology: Cyber Security</h4>
+                            <p class="school-org">Fisher College, Boston, MA</p>
+                            <p class="school-dates">January 2021 to May 2023</p>
+                            <ul class="chips chips-quiet">
+                                <li>Magna cum laude</li>
+                                <li>Dean's List maintained</li>
+                                <li>National Society for Leadership and Success</li>
+                            </ul>
+                        </div>
+
+                        <div class="school">
+                            <h4>A.S. Computer Science</h4>
+                            <p class="school-org">Massasoit Community College, Brockton, MA</p>
+                            <p class="school-dates">December 2020</p>
+                            <ul class="chips chips-quiet">
+                                <li>Dean's List</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2026 My Website</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-name">Jared Wolf</p>
+            <!-- To add an email or LinkedIn link, add another <a> here. -->
+            <a class="footer-link" href="https://github.com/jontium">GitHub: jontium</a>
+            <p class="footer-copy">&copy; 2026 Jared Wolf</p>
+        </div>
     </footer>
 
     <!-- Connect JavaScript -->
