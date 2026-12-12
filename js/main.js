@@ -5,6 +5,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var sections = [];
 
     links.forEach(function (link) {
+        var href = link.getAttribute("href");
+        if (!href || href.charAt(0) !== "#") {
+            return;
+        }
         var target = document.querySelector(link.getAttribute("href"));
         if (target) {
             sections.push({ link: link, target: target });

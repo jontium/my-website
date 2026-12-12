@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Subnetting Calculator | Jared Wolf</title>
+    <meta name="description" content="An interactive IPv4 subnetting calculator with address range and binary bit visualizations.">
+    <meta name="theme-color" content="#E8ECEF">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314212B'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2335C47A'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+            <a href="index.html" class="logo">Jared Wolf</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="subnetting.html" aria-current="true">Subnetting</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="subnet-hero">
+            <div class="container">
+                <p class="eyebrow">Network tools</p>
+                <h1>Subnetting calculator</h1>
+                <p class="subnet-intro">Enter an IPv4 address and prefix length to see the network boundaries, usable host range, binary mask, and a four-subnet split.</p>
+            </div>
+        </section>
+
+        <section class="section subnet-workspace">
+            <div class="container">
+                <div class="calculator-panel">
+                    <form id="subnet-form" novalidate>
+                        <div class="field-grid">
+                            <label class="field">
+                                <span>IPv4 address</span>
+                                <input id="ip-address" type="text" value="192.168.10.42" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="input-help">
+                            </label>
+
+                            <label class="field">
+                                <span>Prefix length</span>
+                                <div class="prefix-control">
+                                    <span aria-hidden="true">/</span>
+                                    <input id="prefix-length" type="number" value="24" min="0" max="32" step="1" inputmode="numeric">
+                                </div>
+                            </label>
+
+                            <label class="field">
+                                <span>Desired hosts per subnet</span>
+                                <input id="desired-hosts" type="number" value="50" min="1" max="4294967295" step="1" inputmode="numeric">
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="button button-primary" type="submit">Calculate subnet</button>
+                            <button id="reset-button" class="button button-secondary" type="button">Reset example</button>
+                        </div>
+                        <p id="input-help" class="field-help">Use a dotted IPv4 address. The prefix can range from /0 to /32.</p>
+                        <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+                    </form>
+                </div>
+
+                <div id="results" class="results" aria-live="polite">
+                    <div class="result-heading">
+                        <div>
+                            <p class="eyebrow">Calculated network</p>
+                            <h2 id="cidr-result">192.168.10.0/24</h2>
+                        </div>
+                        <p id="host-recommendation" class="recommendation"></p>
+                    </div>
+
+                    <dl class="detail-grid">
+                        <div class="detail">
+                            <dt>Subnet mask</dt>
+                            <dd id="subnet-mask">255.255.255.0</dd>
+                        </div>
+                        <div class="detail">
+                            <dt>Wildcard mask</dt>
+                            <dd id="wildcard-mask">0.0.0.255</dd>
+                        </div>
+                        <div class="detail">
+                            <dt>Network address</dt>
+                            <dd id="network-address">192.168.10.0</dd>
+                        </div>
+                        <div class="detail">
+                            <dt>Broadcast address</dt>
+                            <dd id="broadcast-address">192.168.10.255</dd>
+                        </div>
+                        <div class="detail">
+                            <dt>First usable host</dt>
+                            <dd id="first-host">192.168.10.1</dd>
+                        </div>
+                        <div class="detail">
+                            <dt>Last usable host</dt>
+                            <dd id="last-host">192.168.10.254</dd>
+                        </div>
+                        <div class="detail">
+                            <dt>Total addresses</dt>
+                            <dd id="total-addresses">256</dd>
+                        </div>
+                        <div class="detail">
+                            <dt>Usable hosts</dt>
+                            <dd id="usable-hosts">254</dd>
+                        </div>
+                    </dl>
+
+                    <div class="visual-block">
+                        <div class="visual-heading">
+                            <h3>Address range</h3>
+                            <p id="range-summary">The network address is reserved, followed by 254 usable hosts and the broadcast address.</p>
+                        </div>
+                        <div id="range-visual" class="range-visual" aria-label="Address range visualization">
+                            <div class="range-network" title="Network address"></div>
+                            <div class="range-hosts" title="Usable host addresses"></div>
+                            <div class="range-broadcast" title="Broadcast address"></div>
+                        </div>
+                        <div class="range-legend">
+                            <span><i class="legend-network"></i>Network</span>
+                            <span><i class="legend-hosts"></i>Usable hosts</span>
+                            <span><i class="legend-broadcast"></i>Broadcast</span>
+                        </div>
+                    </div>
+
+                    <div class="visual-block">
+                        <div class="visual-heading">
+                            <h3>Binary prefix</h3>
+                            <p id="binary-summary">24 network bits followed by 8 host bits.</p>
+                        </div>
+                        <div id="binary-visual" class="binary-visual" aria-label="Binary subnet mask visualization"></div>
+                    </div>
+
+                    <div class="visual-block">
+                        <div class="visual-heading">
+                            <h3>Split this network into four subnets</h3>
+                            <p id="split-summary">Borrow 2 host bits to create 4 equal subnets.</p>
+                        </div>
+                        <div id="split-visual" class="split-visual"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-name">Jared Wolf</p>
+            <a class="footer-link" href="index.html">Back to portfolio</a>
+            <p class="footer-copy">&copy; 2026 Jared Wolf</p>
+        </div>
+    </footer>
+
+    <script src="js/subnetting.js"></script>
+</body>
+</html>
