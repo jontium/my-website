@@ -217,5 +217,55 @@
         render();
     });
 
+    var calculatorTab = document.getElementById("calculator-tab");
+    var quizTab = document.getElementById("quiz-tab");
+    var calculatorPanel = document.getElementById("calculator-panel");
+    var results = document.getElementById("results");
+    var quizPanel = document.getElementById("quiz-panel");
+
+    function selectTool(tool, updateHash) {
+        var showCalculator = tool === "calculator";
+        calculatorTab.setAttribute("aria-selected", showCalculator ? "true" : "false");
+        quizTab.setAttribute("aria-selected", showCalculator ? "false" : "true");
+        calculatorTab.tabIndex = showCalculator ? 0 : -1;
+        quizTab.tabIndex = showCalculator ? -1 : 0;
+        calculatorPanel.hidden = !showCalculator;
+        results.hidden = !showCalculator;
+        quizPanel.hidden = showCalculator;
+
+        if (updateHash) {
+            history.replaceState(null, "", showCalculator ? "#calculator" : "#quiz");
+        }
+    }
+
+    calculatorTab.addEventListener("click", function () {
+        selectTool("calculator", true);
+    });
+
+    quizTab.addEventListener("click", function () {
+        selectTool("quiz", true);
+    });
+
+    calculatorTab.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight") {
+            event.preventDefault();
+            quizTab.focus();
+            selectTool("quiz", true);
+        }
+    });
+
+    quizTab.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            calculatorTab.focus();
+            selectTool("calculator", true);
+        }
+    });
+
+    window.addEventListener("hashchange", function () {
+        selectTool(window.location.hash === "#quiz" ? "quiz" : "calculator", false);
+    });
+
+    selectTool(window.location.hash === "#quiz" ? "quiz" : "calculator", false);
     render();
 })();

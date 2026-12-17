@@ -100,7 +100,13 @@ a {
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--rule);
 }
- 
+
+.intro {
+    max-width: 46em;
+    color: var(--ink-muted);
+    font-size: 14px;
+}
+
 .site-nav {
     width: min(1120px, 100% - 48px);
     height: 100%;
@@ -143,6 +149,44 @@ a {
 .nav-links a[aria-current="true"] {
     color: var(--ink);
     border-bottom-color: var(--blue);
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    top: calc(100%);
+    left: 0;
+    display: none;
+    min-width: 170px;
+    padding: 8px;
+    background-color: var(--panel);
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 5px 5px 0 rgba(20, 33, 43, 0.12);
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display: block;
+}
+
+.nav-dropdown-menu li {
+    display: block;
+}
+
+.nav-dropdown-menu a {
+    display: block;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.nav-dropdown-menu a:hover {
+    background-color: var(--chassis);
 }
  
 /* ---------- Buttons ---------- */
@@ -194,7 +238,7 @@ a {
 .hero h1 {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(72px, 11vw, 140px);
+    font-size: clamp(52px, 11vw, 96px);
     line-height: 0.88;
     letter-spacing: -0.01em;
     margin-bottom: 28px;
@@ -615,7 +659,7 @@ a {
 /* ---------- Subnetting calculator ---------- */
 
 .subnet-hero {
-    padding: 72px 0 48px;
+    padding: 25px 0 24px;
     border-bottom: 1px solid var(--rule);
 }
 
@@ -623,7 +667,7 @@ a {
     max-width: 12em;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(54px, 8vw, 96px);
+    font-size: clamp(24px, 8vw, 52px);
     line-height: 0.95;
     margin: 8px 0 20px;
 }
@@ -636,14 +680,40 @@ a {
     color: var(--blue);
 }
 
-.subnet-intro {
-    max-width: 46em;
-    color: var(--ink-muted);
-    font-size: 20px;
-}
-
 .subnet-workspace {
     padding-top: 48px;
+}
+
+.subnet-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--ink);
+}
+
+.subnet-tab {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    border-bottom: 4px solid transparent;
+}
+
+.subnet-tab:hover {
+    color: var(--ink);
+}
+
+.subnet-tab[aria-selected="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--blue);
+}
+
+[hidden] {
+    display: none !important;
 }
 
 .calculator-panel {
@@ -1000,11 +1070,7 @@ a {
     }
 
     .subnet-hero {
-        padding: 48px 0 36px;
-    }
-
-    .subnet-intro {
-        font-size: 18px;
+        padding: px 0 36px;
     }
 
     .field-grid,

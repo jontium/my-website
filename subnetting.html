@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/subnetting-quiz.css">
 </head>
 
 <body>
@@ -23,7 +24,13 @@
             <a href="index.html" class="logo">Jared Wolf</a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="subnetting.html" aria-current="true">Subnetting</a></li>
+                <li class="nav-dropdown">
+                    <a href="subnetting.html" aria-current="true">Subnetting</a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="subnetting.html">Calculator</a></li>
+                        <li><a href="subnetting.html#quiz">Quiz game</a></li>
+                    </ul>
+                </li>
             </ul>
         </nav>
     </header>
@@ -32,14 +39,19 @@
         <section class="subnet-hero">
             <div class="container">
                 <p class="eyebrow">Network tools</p>
-                <h1>Subnetting calculator</h1>
-                <p class="subnet-intro">Enter an IPv4 address and prefix length to see the network boundaries, usable host range, binary mask, and a four-subnet split.</p>
+                <h1>Subnets</h1>
+                <p class="intro">Enter an IPv4 address and prefix length to see the network boundaries, usable host range, binary mask, and a four-subnet split.</p>
             </div>
         </section>
 
         <section class="section subnet-workspace">
             <div class="container">
-                <div class="calculator-panel">
+                <div class="subnet-tabs" aria-label="Subnetting tools">
+                    <button class="subnet-tab" id="calculator-tab" type="button" role="tab" aria-selected="true" aria-controls="calculator-panel" tabindex="0">Calculator</button>
+                    <button class="subnet-tab" id="quiz-tab" type="button" role="tab" aria-selected="false" aria-controls="quiz-panel" tabindex="-1">Quiz game</button>
+                </div>
+
+                <div class="calculator-panel" id="calculator-panel" role="tabpanel" aria-labelledby="calculator-tab">
                     <form id="subnet-form" novalidate>
                         <div class="field-grid">
                             <label class="field">
@@ -147,6 +159,63 @@
                         <div id="split-visual" class="split-visual"></div>
                     </div>
                 </div>
+
+                <div class="quiz-panel" id="quiz-panel" role="tabpanel" aria-labelledby="quiz-tab" hidden>
+                    <div class="quiz-instructions">
+                        <ul>
+                            <li>For each target IP, solve for the Network, First Host, Last Host, Broadcast, and Next Subnet.</li>
+                            <li>Press <kbd>.</kbd> or <kbd>/</kbd> to move to the next octet.</li>
+                            <li>Press <kbd>Enter</kbd> to cycle through Check All, Show All, and Next Problem.</li>
+                        </ul>
+                    </div>
+
+                    <form id="quiz-form" novalidate>
+                        <div class="quiz-problem">
+                            <span class="quiz-problem-label">Target IP address</span>
+                            <div class="quiz-target">
+                                <div class="quiz-ip-pill">
+                                    <input id="target-octet-1" class="quiz-octet" type="tel" maxlength="3" inputmode="numeric" aria-label="Target IP first octet">
+                                    <span>.</span>
+                                    <input id="target-octet-2" class="quiz-octet" type="tel" maxlength="3" inputmode="numeric" aria-label="Target IP second octet">
+                                    <span>.</span>
+                                    <input id="target-octet-3" class="quiz-octet" type="tel" maxlength="3" inputmode="numeric" aria-label="Target IP third octet">
+                                    <span>.</span>
+                                    <input id="target-octet-4" class="quiz-octet" type="tel" maxlength="3" inputmode="numeric" aria-label="Target IP fourth octet">
+                                </div>
+                                <div class="quiz-ip-pill quiz-prefix-pill">
+                                    <span>/</span>
+                                    <input id="target-prefix" class="quiz-octet" type="tel" maxlength="2" inputmode="numeric" aria-label="Target prefix length">
+                                </div>
+                            </div>
+                            <button id="next-problem" class="quiz-next" type="button">Next Problem</button>
+                        </div>
+
+                        <div class="quiz-table" role="table" aria-label="Subnetting quiz answers">
+                            <div class="quiz-table-head quiz-table-row" role="row">
+                                <span role="columnheader"></span>
+                                <span role="columnheader">IP address</span>
+                                <span role="columnheader">Correct?</span>
+                                <span role="columnheader">Answer</span>
+                                <span role="columnheader">Show</span>
+                            </div>
+                            <div id="quiz-table-body"></div>
+                        </div>
+
+                        <div class="quiz-actions">
+                            <button id="show-all" class="quiz-show-all" type="button">Show All</button>
+                            <button id="check-all" class="quiz-check-all" type="button">Check All</button>
+                            <label class="quiz-option">
+                                <input id="auto-fill" type="checkbox">
+                                Auto Fill Non-Interesting Octets
+                            </label>
+                            <label class="quiz-option">
+                                <input id="auto-check" type="checkbox">
+                                Auto Check
+                            </label>
+                        </div>
+                        <p id="quiz-error" class="quiz-error" role="alert" aria-live="polite"></p>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
@@ -160,5 +229,6 @@
     </footer>
 
     <script src="js/subnetting.js"></script>
+    <script src="js/subnetting-quiz.js"></script>
 </body>
 </html>
