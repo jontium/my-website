@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">Home media server workflow</title>
+  <desc id="desc">Clean workflow showing local media entering Jellyfin and streaming to home devices.</desc>
+  <rect width="960" height="300" fill="#F8FAFB"/>
+  <g stroke="#C5CED6" stroke-width="1">
+    <path d="M0 74h960M0 226h960"/>
+  </g>
+
+  <g transform="translate(52 74)">
+    <rect width="220" height="152" rx="10" fill="#FFFFFF" stroke="#14212B" stroke-width="2"/>
+    <rect x="20" y="20" width="180" height="112" rx="6" fill="#E8ECEF"/>
+    <g stroke="#14212B" stroke-width="3" fill="none">
+      <rect x="46" y="41" width="128" height="70" rx="5"/>
+      <path d="M46 67h128M74 41v70M102 41v70M130 41v70M158 41v70"/>
+    </g>
+    <g fill="#35C47A">
+      <rect x="82" y="49" width="13" height="10" rx="2"/>
+      <rect x="110" y="77" width="13" height="10" rx="2"/>
+      <rect x="138" y="49" width="13" height="10" rx="2"/>
+    </g>
+  </g>
+
+  <g transform="translate(370 74)">
+    <rect width="220" height="152" rx="10" fill="#14212B"/>
+    <circle cx="110" cy="68" r="38" fill="#263743" stroke="#35C47A" stroke-width="3"/>
+    <circle cx="110" cy="68" r="13" fill="#35C47A"/>
+    <path d="M98 68l20-12v24z" fill="#14212B"/>
+    <rect x="42" y="122" width="136" height="12" rx="6" fill="#1B55C9"/>
+  </g>
+
+  <g transform="translate(688 74)">
+    <rect width="220" height="152" rx="10" fill="#FFFFFF" stroke="#14212B" stroke-width="2"/>
+    <rect x="24" y="24" width="172" height="104" rx="7" fill="#263743"/>
+    <rect x="34" y="34" width="152" height="84" rx="4" fill="#14212B"/>
+    <circle cx="110" cy="76" r="18" fill="#35C47A"/>
+    <path d="M96 76h28M110 62v28" stroke="#14212B" stroke-width="4"/>
+    <path d="M110 128v8M82 136h56" stroke="#14212B" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g fill="none" stroke="#1B55C9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M272 150h98"/>
+    <path d="M590 150h98"/>
+  </g>
+  <g fill="#1B55C9">
+    <circle cx="272" cy="150" r="7"/>
+    <circle cx="370" cy="150" r="7"/>
+    <circle cx="590" cy="150" r="7"/>
+    <circle cx="688" cy="150" r="7"/>
+  </g>
+
+  <g fill="#14212B" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="162" y="254" font-size="20" font-weight="700">Local media</text>
+    <text x="480" y="254" font-size="20" font-weight="700">Jellyfin server</text>
+    <text x="798" y="254" font-size="20" font-weight="700">Playback devices</text>
+  </g>
+</svg>

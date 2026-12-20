@@ -1,1 +1,161 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | Jared Wolf</title>
+    <meta name="description" content="A home media server project built with a Lenovo ThinkCentre M700 Tiny, Proxmox VE, and Jellyfin.">
+    <meta name="theme-color" content="#E8ECEF">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314212B'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2335C47A'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Primary">
+            <a href="index.html" class="logo">Jared Wolf</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <a href="projects.html" aria-current="true">Projects</a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="projects.html">Home Media Server</a></li>
+                    </ul>
+                </li>
+                <li class="nav-dropdown">
+                    <a href="subnetting.html">Subnetting</a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="subnetting.html">Calculator</a></li>
+                        <li><a href="subnetting.html#quiz">Quiz game</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="project-hero">
+            <div class="container project-hero-grid">
+                <div class="project-hero-copy">
+                    <p class="eyebrow">Infrastructure project</p>
+                    <h1>Home Media Server</h1>
+                    <p class="project-lede">A quiet, low-power Lenovo ThinkCentre M700 Tiny running Proxmox VE and Jellyfin for reliable local media streaming.</p>
+                    <ul class="chips" aria-label="Project technologies">
+                        <li>Proxmox VE</li>
+                        <li>Jellyfin</li>
+                        <li>Linux</li>
+                        <li>LAN streaming</li>
+                    </ul>
+                </div>
+                <div class="project-figure infrastructure-visual" id="infrastructure-visual">
+                    <canvas id="infrastructure-canvas" role="img" tabindex="0" aria-label="Animated isometric diagram of the home media server infrastructure. Use the left and right arrow keys to rotate it."></canvas>
+                    <div class="infra-status"><span aria-hidden="true"></span> SYSTEM ONLINE</div>
+                    <button class="infra-motion-toggle" id="infra-motion-toggle" type="button" aria-pressed="false">Pause animation</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section project-overview">
+            <div class="container">
+                <div class="project-summary-grid">
+                    <div>
+                        <h2 class="section-title">Project overview</h2>
+                        <p>I built a dedicated home media server to provide controlled, local access to my media library without relying on a subscription streaming service. The Lenovo ThinkCentre M700 Tiny serves as a small-footprint virtualization host, with Proxmox VE separating server roles and Jellyfin managing the media interface.</p>
+                    </div>
+                    <aside class="project-specs" aria-label="Project specifications">
+                        <h3>System at a glance</h3>
+                        <dl>
+                            <div><dt>Host</dt><dd>Lenovo ThinkCentre M700 Tiny</dd></div>
+                            <div><dt>Hypervisor</dt><dd>Proxmox VE</dd></div>
+                            <div><dt>Media platform</dt><dd>Jellyfin</dd></div>
+                            <div><dt>Storage</dt><dd>External media volume</dd></div>
+                            <div><dt>Access</dt><dd>Local network</dd></div>
+                        </dl>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">Architecture</h2>
+                <p class="architecture-summary">Media clients connect over the home LAN to Jellyfin, hosted by Proxmox on the Lenovo M700 Tiny. Storage remains local and shared with the media service through mapped volumes.</p>
+
+                <div class="project-steps" aria-label="Implementation phases">
+                    <article class="project-step">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Host preparation</h3>
+                            <p>Installed and configured Proxmox VE, verified network access, and created a managed storage pool for VM disks and media.</p>
+                        </div>
+                    </article>
+                    <article class="project-step">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>Virtual machine setup</h3>
+                            <p>Created a dedicated Linux virtual machine with constrained CPU and memory allocation to keep the server predictable and resource-efficient.</p>
+                        </div>
+                    </article>
+                    <article class="project-step">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>Jellyfin deployment</h3>
+                            <p>Installed Jellyfin, mapped the media library, organized collections, and enabled hardware-assisted transcoding where supported.</p>
+                        </div>
+                    </article>
+                    <article class="project-step">
+                        <span class="step-number">04</span>
+                        <div>
+                            <h3>Client and service testing</h3>
+                            <p>Validated direct playback and transcoded streams across local devices, confirmed network reachability, and documented recovery steps.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">What I learned</h2>
+                <div class="learning-grid">
+                    <article>
+                        <h3>Virtualization</h3>
+                        <p>Used Proxmox resource controls and VM isolation to keep the media service separate from the host system.</p>
+                    </article>
+                    <article>
+                        <h3>Storage and media</h3>
+                        <p>Applied clear library naming and file organization conventions to improve metadata matching and browsing.</p>
+                    </article>
+                    <article>
+                        <h3>Network troubleshooting</h3>
+                        <p>Diagnosed access, transcoding, and client playback issues through logs and local network testing.</p>
+                    </article>
+                </div>
+
+                <figure class="project-figure project-gallery">
+                    <img src="images/media-server-workflow.svg" alt="Illustration of the workflow from media storage through Jellyfin to a television and phone">
+                    <figcaption>End-to-end media workflow: storage, server processing, and connected playback devices.</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-name">Jared Wolf</p>
+            <a class="footer-link" href="index.html">Back to portfolio</a>
+            <p class="footer-copy">&copy; 2026 Jared Wolf</p>
+        </div>
+    </footer>
+    <script src="js/three.min.js"></script>
+    <script src="js/project-infrastructure.js"></script>
+</body>
+</html>
